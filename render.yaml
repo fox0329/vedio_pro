@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: video-audio-remover
+    runtime: python
+    buildCommand: pip install -r requirements-prod.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PORT
+        value: 8000
+    disk:
+      name: temp
+      mountPath: /tmp
+      sizeGB: 10
